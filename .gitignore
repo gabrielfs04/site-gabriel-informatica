@@ -1,0 +1,76 @@
+# General
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.log
+.env
+.env.local
+.env.*.local
+
+# Frontend (Node.js)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.next/
+frontend/*.tsbuildinfo
+frontend/coverage/
+frontend/.eslintcache
+
+# Backend (.NET)
+backend/bin/
+backend/obj/
+backend/.vs/
+backend/.vscode/
+backend/appsettings.Development.json
+backend/*.user
+backend/*.suo
+backend/*.sln.iml
+backend/coverage/
+
+# Testing
+backend/test-results/
+backend/TestResults/
+frontend/coverage/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies
+node_modules/
+
+# Dist
+dist/
+build/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+secrets.json
+
+# Docker
+docker-compose.override.yml
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
