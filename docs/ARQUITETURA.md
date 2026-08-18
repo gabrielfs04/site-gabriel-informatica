@@ -20,7 +20,7 @@ O sistema é uma arquitetura **cliente-servidor** com separação clara entre ca
                    ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                   SERVIDOR (Backend)                        │
-│         ASP.NET Core Web API + C# + .NET 10               │
+│         ASP.NET Core Web API + C# + .NET 9                │
 │  ┌──────────────────────────────────────────────────────┐   │
 │  │ Controllers │ Services │ DTOs │ Validators │ Models  │   │
 │  └──────────────────────────────────────────────────────┘   │

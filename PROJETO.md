@@ -50,8 +50,8 @@ React 19 + TypeScript + Vite
 
 ### Backend
 ```
-ASP.NET Core 10 + C#
-├── API: REST com OpenAPI/Swagger
+ASP.NET Core 9 + C#
+├── API: REST com Controllers + Swagger (Swashbuckle)
 ├── Database: PostgreSQL (ou SQL Server)
 ├── ORM: Entity Framework Core
 ├── Testing: xUnit
@@ -234,8 +234,8 @@ ti-company-site/
 ### Dependências Backend Principais
 ```xml
 <ItemGroup>
-  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
-  <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+  <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
+  <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.0" />
   <PackageReference Include="FluentValidation" Version="11.0.0" />
   <PackageReference Include="xunit" Version="2.6.0" />
   <PackageReference Include="Swashbuckle.AspNetCore" Version="7.0.0" />

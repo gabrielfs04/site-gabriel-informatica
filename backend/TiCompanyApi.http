@@ -1,0 +1,6 @@
+@TiCompanyApi_HostAddress = http://localhost:5272
+
+GET {{TiCompanyApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

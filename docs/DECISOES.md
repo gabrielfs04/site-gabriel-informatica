@@ -4,37 +4,36 @@
 
 ---
 
-## ADR-001: Usar .NET 10 como Runtime
+## ADR-001: Usar .NET 9 como Runtime
 
-**Status:** ✅ Aprovado  
+**Status:** ✅ Aprovado (revisado em 2026-08-18)  
 **Data:** 2026-08-17  
 **Decisor:** Projeto  
 **Afetados:** Backend, DevOps
 
 ### Contexto
 Precisávamos escolher a versão do .NET para backend. Opções:
-- .NET 8 (LTS, com suporte até 2026)
-- .NET 9 (atual, com suporte até maio 2026)
-- .NET 10 (mais recente, moderno)
+- .NET 8 (LTS)
+- .NET 9 (SDK já instalado na máquina de desenvolvimento)
+- .NET 10 (mais recente, exigiria instalar novo SDK)
 
 ### Decisão
-**Usar .NET 10** como versão padrão.
+**Usar .NET 9** como versão padrão, por já estar instalado no ambiente de desenvolvimento e evitar fricção desnecessária no início do projeto.
 
 ### Consequências
 
 ✅ **Positivas:**
-- Última versão com features modernas
-- Melhor performance
-- Suporte a recursos mais novos
-- Alinhado com tendências da comunidade
+- Nenhuma instalação adicional necessária
+- Totalmente compatível com Entity Framework Core, Swashbuckle e o restante da stack planejada
+- Performance e recursos modernos equivalentes ao necessário para o MVP
 
 ⚠️ **Negativas:**
-- Menos documentação que .NET 8
-- Suporte a curto prazo (retire updates)
+- Não é a versão mais recente disponível
+- Pode ser necessário migrar para .NET 10 no futuro conforme ciclo de suporte
 
 ### Alternativas Consideradas
-- ❌ .NET 8: Muito antigo para um novo projeto
-- ❌ .NET 9: Suporte curto, melhor usar 10
+- ❌ .NET 8: Mais antigo, sem vantagem sobre o 9 já disponível
+- ❌ .NET 10: Exigiria instalar novo SDK antes de começar a codificar; decidimos priorizar velocidade de início do MVP
 
 ---
 

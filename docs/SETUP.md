@@ -15,7 +15,7 @@ Este documento contém instruções passo a passo para configurar o ambiente de 
    - Download: https://nodejs.org
    - Verificar: `node --version`
 
-2. **.NET SDK** (v10)
+2. **.NET SDK** (v9)
    - Download: https://dotnet.microsoft.com/download
    - Verificar: `dotnet --version`
 
