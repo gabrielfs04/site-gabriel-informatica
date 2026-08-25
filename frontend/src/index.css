@@ -1,1 +1,78 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Bruno Ace SC";
+  src: url("./assets/fonts/BrunoAceSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Bruno Ace SC", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Azul de marca (idêntico ao logo: #2563eb) */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  /* Navy de marca (cor sólida do símbolo/fundo escuro do logo: #0f1f33) */
+  --color-navy: #0f1f33;
+  --color-navy-light: #16294a;
+
+  /* Ink: neutros (slate) para texto/fundo */
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #020617;
+
+  /* Whatsapp: cor de marca reservada exclusivamente ao CTA de Whatsapp */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+
+  --shadow-soft: 0 1px 2px 0 rgb(15 31 51 / 0.04), 0 8px 24px -8px rgb(15 31 51 / 0.10);
+  --shadow-lifted: 0 12px 32px -12px rgb(15 31 51 / 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink-50);
+  color: var(--color-ink-800);
+}
+
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
