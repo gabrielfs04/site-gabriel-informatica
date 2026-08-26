@@ -48,37 +48,38 @@ export function ProcessAndForm() {
   return (
     <Section
       id="como-funciona"
-      tone="white"
+      tone="shader"
       eyebrow="Como funciona"
       title="Do primeiro contato ao orçamento, sem complicação"
       description="Veja como funciona o atendimento, por que escolher a gente e peça um orçamento rápido logo abaixo."
     >
-      <div className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-10">
-        <div className="flex flex-col gap-14">
-          <div className="relative grid gap-10 sm:grid-cols-3 sm:gap-6">
-            <div
-              className="absolute top-7 right-[16.5%] left-[16.5%] hidden h-px bg-ink-200 sm:block"
-              aria-hidden="true"
-            />
-            {HOW_IT_WORKS_STEPS.map((step, index) => {
-              const Icon = step.icon
-              return (
-                <Reveal key={step.title} delay={index * 120} className="relative text-center">
-                  <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-soft ring-1 ring-ink-200">
-                    <Icon className="h-6 w-6 text-primary-600" aria-hidden="true" />
-                    <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary-600 text-xs font-bold text-white">
-                      {index + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-ink-900">{step.title}</h3>
-                  <p className="mt-2 text-sm text-ink-600">{step.description}</p>
-                </Reveal>
-              )
-            })}
+      <div className="grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-8">
+        <div className="flex flex-col gap-8">
+          <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md sm:p-8">
+            <div className="grid gap-10 sm:grid-cols-3 sm:gap-6">
+              {HOW_IT_WORKS_STEPS.map((step, index) => {
+                const Icon = step.icon
+                return (
+                  <Reveal key={step.title} delay={index * 120} className="text-center">
+                    <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
+                      <Icon className="h-6 w-6 text-white" aria-hidden="true" />
+                      <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary-500 text-xs font-bold text-white">
+                        {index + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-lg font-semibold text-white">{step.title}</h3>
+                    <p className="mt-2 text-sm text-primary-100/80">{step.description}</p>
+                  </Reveal>
+                )
+              })}
+            </div>
           </div>
 
-          <div id="diferenciais" className="scroll-mt-24 border-t border-ink-200 pt-14">
-            <h3 className="text-center text-xl font-bold text-ink-900 sm:text-left">
+          <div
+            id="diferenciais"
+            className="scroll-mt-24 rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md sm:p-8"
+          >
+            <h3 className="text-center text-xl font-bold text-white sm:text-left">
               Por que escolher a Gabriel Informática
             </h3>
             <div className="mt-8 grid gap-8 sm:grid-cols-3">
@@ -86,11 +87,11 @@ export function ProcessAndForm() {
                 const Icon = item.icon
                 return (
                   <Reveal key={item.title} delay={index * 80} className="text-center sm:text-left">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-600 shadow-soft sm:mx-0">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-500 shadow-soft sm:mx-0">
                       <Icon className="h-7 w-7 text-white" aria-hidden="true" />
                     </div>
-                    <h4 className="mt-5 text-lg font-semibold text-ink-900">{item.title}</h4>
-                    <p className="mt-2 text-sm text-ink-600">{item.description}</p>
+                    <h4 className="mt-5 text-lg font-semibold text-white">{item.title}</h4>
+                    <p className="mt-2 text-sm text-primary-100/80">{item.description}</p>
                   </Reveal>
                 )
               })}
@@ -99,7 +100,7 @@ export function ProcessAndForm() {
         </div>
 
         <Reveal delay={160}>
-          <Card className="lg:sticky lg:top-24">
+          <Card className="shadow-xl ring-1 ring-white/10 lg:sticky lg:top-24">
             <h3 className="text-xl font-bold text-ink-900">Peça um orçamento rápido</h3>
             <p className="mt-2 text-sm text-ink-600">
               Preencha os dados abaixo e continue a conversa direto no WhatsApp.

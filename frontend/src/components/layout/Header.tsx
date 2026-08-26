@@ -2,31 +2,39 @@ import { useState } from 'react'
 import { Menu, X, MessageCircle } from 'lucide-react'
 import { Container } from './Container'
 import { Button } from '../ui/Button'
+import { TubelightNavbar } from '../ui/TubelightNavbar'
 import { COMPANY, NAV_LINKS, buildWhatsappLink } from '../../lib/constants'
+import { useScrollSpy } from '../../hooks/useScrollSpy'
+import { useScrolledPastHero } from '../../hooks/useScrolledPastHero'
+import { cn } from '../../lib/cn'
 import logo from '../../assets/brand/simbolo.png'
+
+const SCROLLSPY_IDS = ['top', ...NAV_LINKS.map((link) => link.href.replace('#', ''))]
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const activeId = useScrollSpy(SCROLLSPY_IDS)
+  const scrolledPastHero = useScrolledPastHero('top', 80)
+  const tone = scrolledPastHero ? 'contrast' : 'light'
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink-200 bg-white/90 backdrop-blur">
+    <header
+      className={cn(
+        'sticky top-0 z-50 border-b backdrop-blur transition-colors duration-300',
+        tone === 'light' ? 'border-ink-200 bg-white/90' : 'border-navy-light bg-navy/95',
+      )}
+    >
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <a href="#top" className="flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
           <img src={logo} alt="" className="h-9 w-9" width={36} height={36} />
-          <span className="text-lg font-bold text-ink-900">{COMPANY.name}</span>
+          <span className={cn('text-lg font-bold transition-colors duration-300', tone === 'light' ? 'text-ink-900' : 'text-white')}>
+            {COMPANY.name}
+          </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-ink-600 transition-colors hover:text-primary-700"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <div className="hidden md:block">
+          <TubelightNavbar items={NAV_LINKS} activeHref={`#${activeId}`} tone={tone} />
+        </div>
 
         <div className="hidden md:block">
           <Button href={buildWhatsappLink()} target="_blank" rel="noreferrer" variant="whatsapp" size="sm" icon={<MessageCircle className="h-4 w-4" />}>
@@ -36,7 +44,10 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-700 hover:bg-ink-100 md:hidden"
+          className={cn(
+            'inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-300 md:hidden',
+            tone === 'light' ? 'text-ink-700 hover:bg-ink-100' : 'text-white hover:bg-white/10',
+          )}
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
